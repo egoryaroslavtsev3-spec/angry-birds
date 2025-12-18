@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Birds - Telegram Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <div class="stars-balance">
+                ⭐ <span id="starsCount">0</span>
+                <button id="buyStarsBtn" class="btn-small">+ Купить звёзды</button>
+            </div>
+            <div class="score-display">
+                <div>🎯 Очки: <span id="score">0</span></div>
+                <div>🐦 Птичек: <span id="birdsCount">5</span></div>
+            </div>
+        </header>
+
+        <main>
+            <div class="game-area">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+                
+                <div class="shop-panel" id="shopPanel">
+                    <h3>🛒 Магазин улучшений</h3>
+                    <div class="shop-items">
+                        <div class="shop-item" data-item="extraBird">
+                            <div class="item-icon">🐦</div>
+                            <div class="item-info">
+                                <h4>Дополнительная птичка</h4>
+                                <p>+1 птичка за уровень</p>
+                            </div>
+                            <div class="item-price">
+                                ⭐ 50
+                                <button class="btn-buy" data-item="extraBird">Купить</button>
+                            </div>
+                        </div>
+                        
+                        <div class="shop-item" data-item="explosion">
+                            <div class="item-icon">💥</div>
+                            <div class="item-info">
+                                <h4>Взрывная птичка</h4>
+                                <p>Наносит 2x урон</p>
+                            </div>
+                            <div class="item-price">
+                                ⭐ 100
+                                <button class="btn-buy" data-item="explosion">Купить</button>
+                            </div>
+                        </div>
+                        
+                        <div class="shop-item" data-item="freeze">
+                            <div class="item-icon">❄️</div>
+                            <div class="item-info">
+                                <h4>Ледяная птичка</h4>
+                                <p>Замораживает блоки</p>
+                            </div>
+                            <div class="item-price">
+                                ⭐ 150
+                                <button class="btn-buy" data-item="freeze">Купить</button>
+                            </div>
+                        </div>
+                        
+                        <div class="shop-item" data-item="rainbow">
+                            <div class="item-icon">🌈</div>
+                            <div class="item-info">
+                                <h4>Радужная птичка</h4>
+                                <p>Проходит сквозь блоки</p>
+                            </div>
+                            <div class="item-price">
+                                ⭐ 200
+                                <button class="btn-buy" data-item="rainbow">Купить</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="closeShopBtn" class="btn-close">✕ Закрыть магазин</button>
+                </div>
+                
+                <div class="controls">
+                    <div class="power-control">
+                        <div class="power-label">💪 Сила:</div>
+                        <div class="power-bar">
+                            <div id="powerFill" class="power-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="angle-control">
+                        <div class="angle-label">🎯 Угол:</div>
+                        <input type="range" id="angleSlider" min="-60" max="60" value="30">
+                        <span id="angleValue">30°</span>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="launchBtn" class="btn-primary">🚀 Запустить птичку</button>
+                    <button id="shopBtn" class="btn-secondary">🛒 Магазин</button>
+                    <button id="nextLevelBtn" class="btn-success" style="display:none;">🎮 Следующий уровень</button>
+                    <button id="restartBtn" class="btn-warning">🔄 Перезапуск</button>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>🎮 Как играть:</h3>
+                <ol>
+                    <li>Нажмите на птичку в рогатке</li>
+                    <li>Оттяните для прицеливания</li>
+                    <li>Отрегулируйте силу и угол</li>
+                    <li>Нажмите "Запустить птичку"</li>
+                    <li>Разрушайте замок и зарабатывайте звёзды!</li>
+                </ol>
+                <p class="tip">💡 Звёзды можно потратить в магазине на улучшения!</p>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="telegram-info">
+                <p>Игра использует Telegram Stars для покупок</p>
+                <p id="telegramUser">Telegram пользователь: Не загружен</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно для покупки звёзд -->
+    <div id="starsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>💰 Купить Telegram Stars</h2>
+            <div class="stars-packages">
+                <div class="stars-package" data-amount="100">
+                    <h3>⭐ 100 звёзд</h3>
+                    <p class="price">≈ $1.99</p>
+                    <button class="btn-buy-stars">Купить</button>
+                </div>
+                <div class="stars-package" data-amount="500">
+                    <h3>⭐ 500 звёзд</h3>
+                    <p class="price">≈ $8.99</p>
+                    <button class="btn-buy-stars">Купить</button>
+                </div>
+                <div class="stars-package" data-amount="1000">
+                    <h3>⭐ 1000 звёзд</h3>
+                    <p class="price">≈ $16.99</p>
+                    <button class="btn-buy-stars">Купить</button>
+                </div>
+                <div class="stars-package" data-amount="5000">
+                    <h3>⭐ 5000 звёзд</h3>
+                    <p class="price">≈ $79.99</p>
+                    <button class="btn-buy-stars">Купить</button>
+                </div>
+            </div>
+            <p class="note">* Звёзды пополнятся в вашем Telegram аккаунте</p>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+    <script src="telegram-webapp.js"></script>
+</body>
+</html>
